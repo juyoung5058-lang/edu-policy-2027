@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>교육정책 한눈에 | 아이 출생연도만 고르면 2027년 교육정책 10초 확인</title>
+  <meta name="description" content="아이 출생연도만 고르면 2027년 3월 학년 기준으로 지금·앞으로 그 아이에게 해당되는 2026~2027년 교육정책을 확정·시범·검토 중으로 나눠 보여드려요. 기준일 2026년 12월 29일.">
+  <meta name="theme-color" content="#2E7D4F">
+
+  <meta property="og:title" content="우리 아이 교육정책, 출생연도만 고르면 끝">
+  <meta property="og:description" content="2027년 달라지는 교육 정책을 아이 나이에 맞춰 10초 확인. 확정과 검토 중을 나눠서 보여드려요.">
+  <meta property="og:locale" content="ko_KR">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/NotoSansKR-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/NotoSansKR-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" crossorigin src="assets/index-D6qEbSx_.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#picker">출생연도 고르기로 바로 가기</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="교육정책 한눈에 처음으로">
+        <span class="brand-emoji" aria-hidden="true">🎒</span>
+        <span class="brand-text">교육정책 한눈에</span>
+      </a>
+      <span class="header-date" id="headerDate">기준일 2026.12.29</span>
+    </div>
+  </header>
+
+  <nav class="tab-nav" aria-label="화면 이동">
+    <div class="tab-nav-inner" role="tablist" aria-label="교육정책 한눈에 화면">
+      <button type="button" class="tab-btn is-active" role="tab" id="tabBtnChild" aria-selected="true" aria-controls="tab-child" data-tab="child">내 아이 정책</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnAll" aria-selected="false" aria-controls="tab-all" data-tab="all" tabindex="-1">전체 정책</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnSources" aria-selected="false" aria-controls="tab-sources" data-tab="sources" tabindex="-1">출처·안내</button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- ================= 내 아이 정책 탭 ================= -->
+    <section class="tab-panel" id="tab-child" role="tabpanel" aria-labelledby="tabBtnChild">
+
+      <!-- 첫 화면(히어로) -->
+      <section class="hero" id="hero" aria-labelledby="heroTitle">
+        <div class="wrap hero-inner">
+          <p class="hero-kicker"><span>2027년 3월 학년 기준</span><span>영유아 ~ 대학·학부모</span></p>
+          <h1 id="heroTitle">우리 아이 교육정책,<br><span class="hl">출생연도</span>만 고르면 끝</h1>
+          <p class="hero-sub">2027년 달라지는 교육 정책을<br>아이 나이에 맞춰 <strong>10초</strong> 확인</p>
+          <ul class="trust-list">
+            <li><span aria-hidden="true">✅</span> 교육부·국가교육위원회 자료 확인</li>
+            <li><span aria-hidden="true">🔒</span> 저장은 내 폰에만</li>
+            <li><span aria-hidden="true">🆓</span> 무료</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 출생연도 선택 -->
+      <section class="picker wrap" id="picker" aria-labelledby="pickerTitle">
+        <div class="picker-card">
+          <div class="picker-head">
+            <h2 id="pickerTitle">아이 출생연도를 골라 주세요</h2>
+            <p>2027년 3월 학년 기준이에요. 쌍둥이는 한 번만 고르면 돼요.</p>
+          </div>
+
+          <div class="saved-row" id="savedRow" hidden>
+            <span class="saved-label"><span aria-hidden="true">👧</span> 우리 아이</span>
+            <div class="saved-chips" id="savedChips"></div>
+          </div>
+
+          <div class="year-grid" id="yearGrid" role="group" aria-label="출생연도 빠른 선택"></div>
+
+          <div class="pick-preview" id="pickPreview" aria-live="polite">
+            <span class="pick-preview-icon" aria-hidden="true">👆</span>
+            <span id="pickPreviewText">연도를 고르면 2027년 3월 학년이 여기에 보여요.</span>
+          </div>
+
+          <div class="pick-actions">
+            <button type="button" class="btn btn-outline btn-save" id="saveChildBtn" disabled>☆ 우리 아이로 저장</button>
+            <button type="button" class="btn btn-primary btn-go" id="goBtn" disabled>정책 10초 확인 <span aria-hidden="true">→</span></button>
+          </div>
+
+          <details class="manual-year" id="manualBox">
+            <summary>목록에 없는 연도 직접 입력</summary>
+            <div class="manual-row">
+              <label class="sr-only" for="manualYear">아이 출생연도 직접 입력</label>
+              <input id="manualYear" class="manual-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="예: 2021" autocomplete="off" aria-describedby="manualHint manualError">
+              <span class="manual-suffix">년생</span>
+              <button type="button" class="btn btn-outline btn-manual" id="manualGo">확인</button>
+            </div>
+            <p class="hint" id="manualHint">2008~2026년생 자녀까지 다뤄요. 2008년생은 2027년 3월 대학교 1학년, 2026년생은 어린이집 0세반이에요.</p>
+            <p class="field-error" id="manualError" role="alert" hidden></p>
+          </details>
+        </div>
+      </section>
+
+      <!-- 결과 화면 -->
+      <section class="results wrap" id="results" aria-labelledby="summaryKid" hidden>
+        <div class="summary-card" id="summaryCard">
+          <div class="summary-top">
+            <span class="summary-kid" id="summaryKid">2021년생</span>
+            <button type="button" class="text-link" id="changeYearBtn">연도 바꾸기</button>
+          </div>
+          <p class="summary-line" id="summaryLine"></p>
+
+          <div class="summary-counts">
+            <div class="count-box count-now">
+              <span class="count-label">지금 챙길 것</span>
+              <strong class="count-value" id="countNow">0개</strong>
+            </div>
+            <div class="count-box count-soon">
+              <span class="count-label">앞으로 바뀌는 것</span>
+              <strong class="count-value" id="countSoon">0개</strong>
+            </div>
+          </div>
+          <p class="summary-break" id="summaryBreak"></p>
+
+          <div class="timeline-wrap">
+            <p class="timeline-title">앞으로의 학년 일정</p>
+            <ol class="timeline" id="timeline" aria-label="앞으로의 학년 일정"></ol>
+          </div>
+
+          <div class="summary-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="shareBtn"><span aria-hidden="true">💬</span> 공유하기</button>
+            <button type="button" class="btn btn-outline btn-sm" id="jumpAllBtn">전체 정책 보기</button>
+          </div>
+        </div>
+
+        <!-- 자주 하는 오해 / 주의 -->
+        <div class="caution-box" role="note" aria-labelledby="cautionTitle">
+          <h2 id="cautionTitle"><span aria-hidden="true">⚠️</span> 꼭 읽어 주세요</h2>
+          <p><strong>이 앱은 정리 도우미예요.</strong> 달라지는 교육정책을 아이 나이에 맞춰 보여 드릴 뿐, 최종 확인은 <strong>학교·교육청·교육부 공지</strong>에서 해 주세요.</p>
+          <ul class="badge-legend">
+            <li><span class="badge badge-confirmed">✔ 확정</span> 2027년 예산·시행이 확정된 내용</li>
+            <li><span class="badge badge-pilot">🧪 시범</span> 일부 지역·학교에서 먼저 시험 운영</li>
+            <li><span class="badge badge-review">⏳ 검토 중</span> 아직 최종안이 아니어서 바뀔 수 있음</li>
+          </ul>
+        </div>
+
+        <!-- 단계별 필터 -->
+        <div class="filter-bar" id="filterBar">
+          <div class="filter-chips" role="group" aria-label="단계별 필터">
+            <button type="button" class="chip is-active" data-stage="all">전체</button>
+            <button type="button" class="chip" data-stage="preschool">영유아</button>
+            <button type="button" class="chip" data-stage="elementary">초등</button>
+            <button type="button" class="chip" data-stage="secondary">중·고등</button>
+            <button type="button" class="chip" data-stage="college">대학·학부모</button>
+          </div>
+          <p class="filter-count" id="filterCount" aria-live="polite"></p>
+        </div>
+
+        <div id="resultGroups"></div>
+
+        <div class="bottom-actions">
+          <button type="button" class="btn btn-outline" id="changeYearBtn2">연도 바꾸기</button>
+          <button type="button" class="btn btn-primary" id="shareBtn2"><span aria-hidden="true">💬</span> 공유하기</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= 전체 정책 탭 ================= -->
+    <section class="tab-panel wrap" id="tab-all" role="tabpanel" aria-labelledby="tabBtnAll" hidden>
+      <div class="section-head">
+        <p class="section-kicker">선택 없이 한눈에</p>
+        <h2>전체 정책 보기</h2>
+        <p id="allIntro">2026~2027년 교육정책을 모았어요. 출생연도를 고르지 않아도 아래에서 모두 볼 수 있어요.</p>
+      </div>
+
+      <div class="all-tools">
+        <label class="sr-only" for="policySearch">정책 검색</label>
+        <input type="search" id="policySearch" class="search-input" placeholder="정책 이름으로 찾기 (예: 방과후)" autocomplete="off">
+        <div class="filter-chips" id="allStageChips" role="group" aria-label="단계별 필터">
+          <button type="button" class="chip is-active" data-stage="all">전체</button>
+          <button type="button" class="chip" data-stage="preschool">영유아</button>
+          <button type="button" class="chip" data-stage="elementary">초등</button>
+          <button type="button" class="chip" data-stage="secondary">중·고등</button>
+          <button type="button" class="chip" data-stage="college">대학·학부모</button>
+        </div>
+        <div class="filter-chips status-chips" id="allStatusChips" role="group" aria-label="상태별 필터">
+          <button type="button" class="chip is-active" data-status="all">상태 전체</button>
+          <button type="button" class="chip" data-status="확정">✔ 확정</button>
+          <button type="button" class="chip" data-status="시범">🧪 시범</button>
+          <button type="button" class="chip" data-status="검토 중">⏳ 검토 중</button>
+        </div>
+        <p class="all-count" id="allCount" aria-live="polite"></p>
+      </div>
+
+      <div id="allList" class="policy-list"></div>
+    </section>
+
+    <!-- ================= 출처·안내 탭 ================= -->
+    <section class="tab-panel wrap" id="tab-sources" role="tabpanel" aria-labelledby="tabBtnSources" hidden>
+      <div class="section-head">
+        <p class="section-kicker">기준일 2026년 12월 29일</p>
+        <h2>출처·안내</h2>
+        <p>이 앱의 정책 정보는 <strong>2026년 12월 29일</strong>까지 공개된 정부·공공기관 자료를 바탕으로 정리했어요. 정책은 예산·법령·공고에 따라 바뀔 수 있으니, 꼭 공식 자료를 다시 확인해 주세요.</p>
+      </div>
+
+      <div class="source-note">
+        <strong>기준일: 2026년 12월 29일</strong>
+        <p>학년은 2027년 3월 학년 기준이며, 초등 입학 연도는 출생연도 + 7로 계산했어요(예: 2021년생 → 2028년 3월 초1). 조기 입학·유예를 하면 달라질 수 있어요.</p>
+      </div>
+
+      <h3 class="src-h">참고자료</h3>
+      <div id="sourceList" class="source-list"></div>
+
+      <h3 class="src-h">공공기관 바로가기</h3>
+      <div id="orgList" class="org-list"></div>
+
+      <h3 class="src-h">자주 하는 오해 · 주의</h3>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>‘확정’이면 100% 그대로 시행되나요?</summary>
+          <div class="faq-answer"><p>‘확정’은 2027년 예산에 반영되거나 교육부가 시행을 공식 발표한 내용이에요. 그래도 세부 기준·신청 기간·방법은 학교·교육청·교육부 안내에 따라 달라질 수 있어요. 신청 전에 공식 공지를 꼭 확인해 주세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>‘검토 중’과 ‘시범’은 무엇이 다른가요?</summary>
+          <div class="faq-answer"><p><strong>검토 중</strong>은 국가교육위원회 시안이나 국민 숙의 전 안처럼 아직 최종안이 아닌 내용이에요. <strong>시범</strong>은 일부 지역·학교에서 먼저 시험 운영하는 제도로, 모든 학교에 적용되는 것은 아니에요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>2028 대입 개편은 우리 아이에게도 해당되나요?</summary>
+          <div class="faq-answer"><p>고교학점제·내신 5등급제·통합형 수능은 <strong>2028학년도 대입</strong>부터 적용돼요. 2027년 고3(2009년생)이 첫 적용 세대이고, 그보다 어린 아이는 고등학교에 진학할 때 그 시점의 제도로 준비하게 돼요. 고교 내신 절대평가 전환 등은 아직 <strong>검토 중</strong>이에요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>이 앱은 정부나 토스가 만든 건가요?</summary>
+          <div class="faq-answer"><p>아니요. 이 미니앱은 정부·교육부·국가교육위원회의 공식 서비스가 아니고, 토스(앱인토스)가 운영하거나 보증하는 서비스도 아니에요. 공개된 자료를 아이 나이에 맞춰 정리해 드리는 참고용 도구예요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>아이 정보는 어디에 저장되나요?</summary>
+          <div class="faq-answer"><p>저장된 아이 출생연도와 마지막으로 고른 연도는 <strong>내 휴대폰(브라우저)의 저장소(localStorage)</strong>에만 저장돼요. 이름·학교·전화번호는 받지 않고, 서버로 보내지 않아요.</p></div>
+        </details>
+      </div>
+
+      <div class="policy-links">
+        <a class="btn btn-outline btn-sm" href="privacy.html">개인정보처리방침</a>
+        <a class="btn btn-outline btn-sm" href="terms.html">이용약관</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <strong>🎒 교육정책 한눈에</strong>
+        <p id="footerUpdated">2026년 12월 29일 기준 공개된 정부·공공기관 자료로 정리한 참고용 안내예요.</p>
+      </div>
+      <p class="disclaimer">
+        ⚠️ 이 앱은 <strong>정리 도우미</strong>예요. 최종 확인은 <strong>학교·교육청·교육부 공지</strong>에서 해 주세요.
+        이 미니앱은 정부·공공기관의 공식 서비스가 아니며, 토스(앱인토스)가 운영하거나 보증하는 서비스도 아니에요.
+      </p>
+      <div class="footer-links">
+        <a class="footer-link" href="privacy.html">개인정보처리방침</a>
+        <a class="footer-link" href="terms.html">이용약관</a>
+        <a class="footer-link" href="https://www.moe.go.kr" target="_blank" rel="noopener noreferrer">교육부</a>
+        <a class="footer-link" href="https://www.korea.kr" target="_blank" rel="noopener noreferrer">정책브리핑</a>
+        <a class="footer-link" href="https://www.gov.kr" target="_blank" rel="noopener noreferrer">정부24</a>
+      </div>
+      <p class="footer-copy">© 교육정책 한눈에 · 무료 · 개인정보 서버 전송 없음 · 참고용 안내</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="data/policies.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
